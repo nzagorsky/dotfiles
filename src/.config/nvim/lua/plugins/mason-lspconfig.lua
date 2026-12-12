@@ -1,6 +1,6 @@
 return {
     "mason-org/mason-lspconfig.nvim",
-    event = { "CursorHold", "CursorHoldI" },
+    lazy = false,
     cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUpdate" },
     dependencies = {
         "mason-org/mason.nvim",
@@ -8,7 +8,6 @@ return {
     },
     config = function()
         require("mason").setup()
-        require("mason-lspconfig").setup()
 
         vim.lsp.config("*", {
             capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
@@ -46,10 +45,6 @@ return {
             },
         }
 
-        vim.diagnostic.config {
-            virtual_text = true,
-        }
-
         local ensure_installed = {
             "basedpyright",
             "bash-language-server",
@@ -80,5 +75,7 @@ return {
             function() vim.cmd("MasonInstall " .. table.concat(ensure_installed, " ")) end,
             {}
         )
+
+        require("mason-lspconfig").setup()
     end,
 }
