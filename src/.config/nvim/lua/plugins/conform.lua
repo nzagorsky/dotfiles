@@ -4,6 +4,7 @@ return {
         {
             "<C-f>",
             function() require("conform").format { async = true, lsp_format = "fallback" } end,
+            desc = "Format buffer",
         },
     },
     config = function()
@@ -34,7 +35,6 @@ return {
                 ["vue"] = { "prettier" },
                 ["yaml"] = { "prettier" },
                 ["zsh"] = { "shfmt" },
-                ["*"] = { "codespell", "trim_whitespace", "typos" },
             },
         }
     end,

@@ -4,7 +4,7 @@ return {
     config = function()
         require("gitsigns").setup {
             on_attach = function(bufnr)
-                local gs = package.loaded.gitsigns
+                local gs = require "gitsigns"
                 local function map(mode, l, r, opts)
                     opts = opts or {}
                     opts.buffer = bufnr
@@ -13,22 +13,22 @@ return {
 
                 -- Navigation
                 map("n", "]c", function()
-                    if vim.wo.diff then return "]c" end
-                    vim.schedule(function() gs.next_hunk() end)
-                    return "<Ignore>"
-                end, {
-                    expr = true,
-                })
+                    if vim.wo.diff then
+                        vim.cmd.normal { args = { vim.v.count1 .. "]c" }, bang = true }
+                    else
+                        gs.nav_hunk "next"
+                    end
+                end, { desc = "Next Git hunk" })
 
                 map("n", "[c", function()
-                    if vim.wo.diff then return "[c" end
-                    vim.schedule(function() gs.prev_hunk() end)
-                    return "<Ignore>"
-                end, {
-                    expr = true,
-                })
+                    if vim.wo.diff then
+                        vim.cmd.normal { args = { vim.v.count1 .. "[c" }, bang = true }
+                    else
+                        gs.nav_hunk "prev"
+                    end
+                end, { desc = "Previous Git hunk" })
 
-                map("n", "<leader>gbl", function() gs.blame { full = true } end, { desc = "Git blame line" })
+                map("n", "<leader>gbl", function() gs.blame_line { full = true } end, { desc = "Git blame line" })
                 map("n", "<leader>gd", gs.diffthis, { desc = "Git diff" })
             end,
             signs = {
@@ -44,7 +44,6 @@ return {
             linehl = false, -- Toggle with `:Gitsigns toggle_linehl`
             word_diff = false, -- Toggle with `:Gitsigns toggle_word_diff`
             watch_gitdir = {
-                interval = 1000,
                 follow_files = true,
             },
             attach_to_untracked = true,

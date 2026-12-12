@@ -1,5 +1,4 @@
 vim.lsp.config("basedpyright", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
     settings = {
         basedpyright = {
             analysis = {
@@ -15,7 +14,6 @@ vim.lsp.config("basedpyright", {
 })
 
 vim.lsp.config("lua_ls", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
     settings = {
         Lua = {
             diagnostics = {
@@ -41,7 +39,6 @@ vim.lsp.config("lua_ls", {
 })
 
 vim.lsp.config("ts_ls", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
     filetypes = {
         "javascript",
         "javascriptreact",
@@ -54,9 +51,6 @@ vim.lsp.config("ts_ls", {
 })
 
 vim.lsp.config("gopls", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
-    cmd = { "gopls" },
-    filetypes = { "go", "gomod", "gowork", "gotmpl" },
     settings = {
         gopls = {
             completeUnimported = true,
@@ -69,35 +63,20 @@ vim.lsp.config("gopls", {
 })
 
 vim.lsp.config("yamlls", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
-    filetypes = { "yaml" },
+    -- Compose has its own language server, including its schema.
+    filetypes = { "yaml", "yaml.gitlab", "yaml.helm-values" },
     settings = {
-        redhat = { telemetry = { enabled = false } },
         yaml = {
             schemaStore = {
                 enable = true,
                 url = "https://www.schemastore.org/api/json/catalog.json",
             },
-            -- enabling this conflicts between Kubernetes resources, kustomization.yaml, and Helmreleases
-            validate = false,
+            validate = true,
             schemas = {
-                ["kubernetes"] = "*.{yaml,yml}",
-                ["http://json.schemastore.org/ansible-playbook"] = "*play*.{yml,yaml}",
-                ["http://json.schemastore.org/ansible-stable-2.9"] = "roles/tasks/**/*.{yml,yaml}",
-                ["http://json.schemastore.org/chart"] = "Chart.{yml,yaml}",
-                ["http://json.schemastore.org/github-action"] = ".github/action.{yml,yaml}",
-                ["http://json.schemastore.org/github-workflow"] = ".github/workflows/*",
-                ["http://json.schemastore.org/kustomization"] = "kustomization.{yml,yaml}",
-                ["http://json.schemastore.org/prettierrc"] = ".prettierrc.{yml,yaml}",
-                ["https://json.schemastore.org/dependabot-v2"] = ".github/dependabot.{yml,yaml}",
-                ["https://json.schemastore.org/gitlab-ci"] = "*gitlab-ci*.{yml,yaml}",
-                ["https://raw.githubusercontent.com/OAI/OpenAPI-Specification/main/schemas/v3.1/schema.json"] = "*api*.{yml,yaml}",
-                ["https://raw.githubusercontent.com/argoproj/argo-workflows/master/api/jsonschema/schema.json"] = "*flow*.{yml,yaml}",
-                ["https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json"] = "*docker-compose*.{yml,yaml}",
-
-                -- CRDs: https://github.com/datreeio/CRDs-catalog/tree/main/karpenter.sh
+                -- Other manifests can opt in with a yaml-language-server schema modeline.
+                kubernetes = "*.k8s.{yaml,yml}",
                 ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/external-secrets.io/externalsecret_v1.json"] = "external-secret.{yml,yaml}",
-                ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/karpenter.sh/nodepool_v1.json"] = "*nodepool*.{yml,yaml}",
+                ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/karpenter.sh/nodepool_v1.json"] = "nodepool.{yml,yaml}",
             },
         },
     },

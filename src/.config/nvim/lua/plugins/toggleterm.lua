@@ -1,27 +1,35 @@
 return {
     "akinsho/toggleterm.nvim",
     version = "*",
+    cmd = { "ToggleTerm", "ToggleTermToggleAll", "TermExec", "TermNew", "TermSelect" },
+    -- ToggleTerm's command parser still uses the deprecated table form of vim.validate.
     keys = {
-        { "<a-j>", "<cmd>ToggleTerm<cr>", desc = "Open Terminal" },
+        {
+            "<a-j>",
+            function() require("toggleterm").toggle(vim.v.count) end,
+            desc = "Toggle Terminal",
+        },
+        {
+            "<a-j>",
+            function()
+                vim.cmd.stopinsert()
+                require("toggleterm").toggle()
+            end,
+            mode = "i",
+            desc = "Toggle Terminal",
+        },
     },
 
-    config = function()
-        require("toggleterm").setup {
-            open_mapping = [[<a-j>]],
-            direction = "float",
-        }
-
-        -- https://github.com/akinsho/toggleterm.nvim/issues/610
-        vim.api.nvim_create_augroup("disable_folding_toggleterm", { clear = true })
-        vim.api.nvim_create_autocmd("FileType", {
-            group = "disable_folding_toggleterm",
-            pattern = "toggleterm",
-
-            callback = function(ev)
-                local bufnr = ev.buf
-                vim.api.nvim_buf_set_option(bufnr, "foldmethod", "manual")
-                vim.api.nvim_buf_set_option(bufnr, "foldtext", "foldtext()")
-            end,
-        })
-    end,
+    opts = {
+        direction = "float",
+        on_open = function(term)
+            local options = vim.wo[term.window][0]
+            options.foldmethod = "manual"
+            options.foldtext = "foldtext()"
+            vim.keymap.set("t", "<a-j>", function() require("toggleterm").toggle() end, {
+                buffer = term.bufnr,
+                desc = "Toggle Terminal",
+            })
+        end,
+    },
 }

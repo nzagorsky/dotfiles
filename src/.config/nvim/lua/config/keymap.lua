@@ -11,8 +11,6 @@ vim.keymap.set("n", "<leader>w", ":w<cr>", { remap = false })
 vim.keymap.set("n", "<leader>q", ":q<cr>", { remap = false })
 vim.keymap.set("n", "Y", "y$", { remap = false })
 
-vim.keymap.set("n", "<a-x>", ":Commands<cr>", { remap = false })
-
 -- vim.keymap.set("n", "<c-h>", "<C-w>h", { remap = true })
 -- vim.keymap.set("n", "<c-j>", "<C-w>j", { remap = true })
 -- vim.keymap.set("n", "<c-k>", "<C-w>k", { remap = true })
@@ -32,7 +30,6 @@ vim.keymap.set("n", "<leader>S", [[:%s/\s\+$//<cr>:let @/=''<CR>]], { remap = fa
 vim.keymap.set("c", "w!!", "w !sudo tee % > /dev/null")
 
 vim.keymap.set("n", "gev", ":e $MYVIMRC<cr>", { remap = false })
-vim.keymap.set("n", "gsv", ":so $MYVIMRC <bar> bufdo e<CR>", { remap = false })
 
 vim.keymap.set("n", "<C-]>", [[:tag <c-r>=expand("<cword>")<cr><cr>]], { remap = false })
 
