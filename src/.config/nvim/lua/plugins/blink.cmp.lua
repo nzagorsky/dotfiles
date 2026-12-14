@@ -3,7 +3,6 @@ return {
         "saghen/blink.cmp",
         dependencies = {
             { "rafamadriz/friendly-snippets" },
-            { "saghen/blink.compat" },
         },
         event = { "InsertEnter", "CmdlineEnter" },
         version = "1.*",

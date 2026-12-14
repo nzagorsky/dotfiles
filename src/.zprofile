@@ -65,3 +65,5 @@ path=(
 BW_SOCK="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
 [[ -S "$BW_SOCK" ]] && export SSH_AUTH_SOCK="$BW_SOCK"
 unset BW_SOCK
+
+export PATH="/opt/podman/bin:$PATH"

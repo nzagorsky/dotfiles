@@ -1,18 +1,19 @@
 return {
     "mason-org/mason-lspconfig.nvim",
-    event = { "CursorHold", "CursorHoldI" },
+    lazy = false,
     cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUpdate" },
     dependencies = {
         "mason-org/mason.nvim",
         "neovim/nvim-lspconfig",
+        "saghen/blink.cmp",
     },
     config = function()
         require("mason").setup()
-        require("mason-lspconfig").setup()
 
         vim.lsp.config("*", {
-            capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
+            capabilities = require("blink.cmp").get_lsp_capabilities(nil, true),
         })
+        require "lsp"
 
         vim.api.nvim_create_autocmd("LspAttach", {
             group = vim.api.nvim_create_augroup("UserLspConfig", {}),
@@ -46,11 +47,7 @@ return {
             },
         }
 
-        vim.diagnostic.config {
-            virtual_text = true,
-        }
-
-        local ensure_installed = {
+        local packages = {
             "basedpyright",
             "bash-language-server",
             "cmake-language-server",
@@ -75,10 +72,10 @@ return {
             "yaml-language-server",
         }
 
-        vim.api.nvim_create_user_command(
-            "MasonInstallAll",
-            function() vim.cmd("MasonInstall " .. table.concat(ensure_installed, " ")) end,
-            {}
-        )
+        vim.api.nvim_create_user_command("MasonInstallAll", function() vim.cmd.MasonInstall(packages) end, {})
+
+        require("mason-lspconfig").setup {
+            ensure_installed = { "lua_ls", "stylua" },
+        }
     end,
 }
