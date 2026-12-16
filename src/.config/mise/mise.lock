@@ -21,7 +21,6 @@ url_api = "https://api.github.com/repos/ip7z/7zip/releases/assets/720543605"
 
 [tools.7zip."platforms.macos-arm64"]
 checksum = "sha256:b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd"
-checksum_source = "mise-versions"
 url = "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz"
 url_api = "https://api.github.com/repos/ip7z/7zip/releases/assets/720543872"
 
@@ -79,7 +78,6 @@ url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803662118"
 
 [tools.bat."platforms.macos-arm64"]
 checksum = "sha256:3bd50d70e1a2c52c57b4ffaaee3113595ec970604bf1b4e2e0992e3e1752c23b"
-checksum_source = "mise-versions"
 url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803663887"
 
@@ -136,7 +134,6 @@ url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/768368919"
 
 [tools.cmake."platforms.macos-arm64"]
 checksum = "sha256:e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d"
-checksum_source = "mise-versions"
 url = "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz"
 url_api = "https://api.github.com/repos/Kitware/CMake/releases/assets/768369798"
 
@@ -168,32 +165,32 @@ checksum = "sha256:05968936d544988b3e0116c9a07204e246956f78476ae5000652f2a9e2e4d
 url = "https://dl.deno.land/release/v2.9.8/deno-x86_64-apple-darwin.zip"
 
 [[tools.eksctl]]
-version = "0.232.0"
+version = "0.233.0"
 backend = "aqua:eksctl-io/eksctl"
-specifiers = ["0.232.0"]
+specifiers = ["0.233.0"]
 
 [tools.eksctl."platforms.linux-arm64"]
-checksum = "sha256:30172dea0a5d9575074b9e9582a087bc406bbeb53d68686829cdcecbb443d501"
-url = "https://github.com/eksctl-io/eksctl/releases/download/v0.232.0/eksctl_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/768700245"
+checksum = "sha256:e3e29f7f3a3669f1d36f5a40e2ff09371002dcbb18598598b346a1d9130b0ff1"
+url = "https://github.com/eksctl-io/eksctl/releases/download/v0.233.0/eksctl_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/829520620"
 provenance = "cosign"
 
 [tools.eksctl."platforms.linux-x64"]
-checksum = "sha256:e71bc17ffbc177ff4c2bb0d844c81cd052420b5ea492f003120f1e73398f3373"
-url = "https://github.com/eksctl-io/eksctl/releases/download/v0.232.0/eksctl_Linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/768700242"
+checksum = "sha256:0ee41167c9fd47b038ee9f35edda4cd5a653317d9580e819d8acd7ac101ef1fa"
+url = "https://github.com/eksctl-io/eksctl/releases/download/v0.233.0/eksctl_Linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/829520630"
 provenance = "cosign"
 
 [tools.eksctl."platforms.macos-arm64"]
-checksum = "sha256:40f8b447f8b2cc8484d46a43930296d64282008c98c14a023c37a1cc44d74ee5"
-url = "https://github.com/eksctl-io/eksctl/releases/download/v0.232.0/eksctl_Darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/768700232"
+checksum = "sha256:38d346bb699ac6ce27f7dfa3c6ee579561607a398a78522ed19f9999f58e3859"
+url = "https://github.com/eksctl-io/eksctl/releases/download/v0.233.0/eksctl_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/829520628"
 provenance = "cosign"
 
 [tools.eksctl."platforms.macos-x64"]
-checksum = "sha256:6440a4b4f4cd50e9467301bca48c384716cdc671956d1821b15547d20b6754db"
-url = "https://github.com/eksctl-io/eksctl/releases/download/v0.232.0/eksctl_Darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/768700405"
+checksum = "sha256:fd33b6b79d83b82e4e35cd9a2cd2dabc639165670f38a29f9b36683925460bdf"
+url = "https://github.com/eksctl-io/eksctl/releases/download/v0.233.0/eksctl_Darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/829520834"
 provenance = "cosign"
 
 [[tools.eza]]
@@ -294,7 +291,6 @@ url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590794"
 
 [tools.fzf."platforms.macos-arm64"]
 checksum = "sha256:1e76698eb481436e42119bea6aa6e2bd9552ff090789d769c286e3c3a4e0ded6"
-checksum_source = "mise-versions"
 url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590797"
 
@@ -323,7 +319,6 @@ url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/66638843
 
 [tools.git-lfs."platforms.macos-arm64"]
 checksum = "sha256:0ba10e897e0496412cd86eacaed4ed554c97ddc29bc5c709d28faa5eaaa2222c"
-checksum_source = "mise-versions"
 url = "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwin-arm64-v3.8.1.zip"
 url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/666388058"
 
@@ -419,7 +414,6 @@ url_api = "https://api.github.com/repos/sharkdp/hyperfine/releases/assets/619831
 
 [tools.hyperfine."platforms.macos-arm64"]
 checksum = "sha256:590b839cfea386b384ce0b42d16daf2910277cf30950656194bb3a5f20dea81e"
-checksum_source = "mise-versions"
 url = "https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/sharkdp/hyperfine/releases/assets/619831330"
 
@@ -459,32 +453,33 @@ url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012782"
 provenance = "github-attestations"
 
 [[tools.k9s]]
-version = "0.60.0"
+version = "0.51.0"
 backend = "aqua:derailed/k9s"
-specifiers = ["0.60.0"]
+specifiers = ["0.51.0"]
 
 [tools.k9s."platforms.linux-arm64"]
-checksum = "sha256:02f77292730706f30448a7ed30024558505b889a8d04d0a33fbb89ee9a1d3acc"
+checksum = "sha256:3ee05c82e5f9198928a4e86133608ba6a2c10a2244d6a7789e820f78319d640c"
 checksum_source = "mise-versions"
-url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831074"
+url = "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/440226045"
 
 [tools.k9s."platforms.linux-x64"]
-checksum = "sha256:5a85507b091a02d5891c90c2265d94f3ceb87b37bd9104f463fb919e7d71c53d"
+checksum = "sha256:c3752ad51a5a4015a113819c4eeb6e55a4d0e4b8e652494797532f6fc8161dd7"
 checksum_source = "mise-versions"
-url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831085"
+url = "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/440224321"
 
 [tools.k9s."platforms.macos-arm64"]
-checksum = "sha256:5a4c07e8c3192791ff0a84b1a61741ae3991830bf01b5d4753d0427af147a3ed"
-url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831091"
+checksum = "sha256:9b8c0e8f461e5d33aeee43a67f5ef4aff646a008a786887b8266cbb153c610cc"
+checksum_source = "mise-versions"
+url = "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/440224326"
 
 [tools.k9s."platforms.macos-x64"]
-checksum = "sha256:2bce2cb1104d65a6d20ad96c336183b2d4f5f94664c751f5f95d946f650f4140"
+checksum = "sha256:7e8802c57c45a0cd389e8fc38472243fe4cf48d8ad5957e189ce370e19e5eda0"
 checksum_source = "mise-versions"
-url = "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/841831080"
+url = "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/derailed/k9s/releases/assets/440224322"
 
 [[tools.kubectl]]
 version = "1.37.3"
@@ -526,7 +521,6 @@ url_api = "https://api.github.com/repos/kubernetes-sigs/kustomize/releases/asset
 
 [tools.kustomize."platforms.macos-arm64"]
 checksum = "sha256:4cbb08e209d8fff47cd60bfb6407daaf5ee699f9b9295849a1065024fac2d1ef"
-checksum_source = "mise-versions"
 url = "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v5.8.3/kustomize_v5.8.3_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/kubernetes-sigs/kustomize/releases/assets/621661327"
 
@@ -584,7 +578,6 @@ url_api = "https://api.github.com/repos/LuaLS/lua-language-server/releases/asset
 
 [tools.lua-language-server."platforms.macos-arm64"]
 checksum = "sha256:79149584320a23bd5fcd5bc31f47a1975acd8a4560a0e89036bb1016fa61687f"
-checksum_source = "mise-versions"
 url = "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/LuaLS/lua-language-server/releases/assets/635852571"
 
@@ -640,7 +633,6 @@ url_api = "https://api.github.com/repos/pre-commit/pre-commit/releases/assets/63
 
 [tools.pre-commit."platforms.macos-arm64"]
 checksum = "sha256:393488513aed286d7a5a978a1fe79b2f5a8802927242a2d241ff10c1a8e8c885"
-checksum_source = "mise-versions"
 url = "https://github.com/pre-commit/pre-commit/releases/download/v4.7.0/pre-commit-4.7.0.pyz"
 url_api = "https://api.github.com/repos/pre-commit/pre-commit/releases/assets/637459099"
 
@@ -678,7 +670,7 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:ac90c9e182067ede2a0d1d7009002a10863d3c3ae2ed1a6bf89335c5b055455c"
+checksum = "blake3:1f1d8871a12f3fa8b6cb79ebc835227706dc01953997ff7652e6764988012245"
 url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
@@ -706,7 +698,6 @@ url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/717751926"
 
 [tools.rclone."platforms.macos-arm64"]
 checksum = "sha256:e72dc90b70f4947a7b72b61bde4a4fbba5777b2874fb448951ffdde67ebd0ab7"
-checksum_source = "mise-versions"
 url = "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-osx-arm64.zip"
 url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/717771561"
 
@@ -764,7 +755,6 @@ url_api = "https://api.github.com/repos/telepresenceio/telepresence/releases/ass
 
 [tools.telepresence."platforms.macos-arm64"]
 checksum = "sha256:d5c1c22065d7ea189b3d2b4016aeea5f6a45daa597672c4708e31bb415b06933"
-checksum_source = "mise-versions"
 url = "https://github.com/telepresenceio/telepresence/releases/download/v2.34.1/telepresence-darwin-arm64"
 url_api = "https://api.github.com/repos/telepresenceio/telepresence/releases/assets/820275264"
 
